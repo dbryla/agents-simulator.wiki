@@ -4,7 +4,7 @@ Poniżej znajdują się realizowane przez nas problemy w środowisku agentowym p
 ## Pomiar zatłoczenia w komunikacji miejskiej
 Problem wiąże się z pomiarem zatłoczenia w poszczególnych autobusach na różnych liniach. Efektem końcowym jest wygenerowanie przykładowego raportu o zatłoczeniu w danej chwili.
 
-1. Organizacja agentów
+* Organizacja agentów
 
 W tym przypadku wykorzystano hierarchiczną organizację agentów. W naszym przypadku mamy głównego agenta MAIN_AGENT, który odpowiedzialny jest za generowanie raportu, ADMINISTRATOR_AGENT, odpowiedzialnego za oczekiwanie na informacje o zatłoczeniu na konkretnej linii oraz BASIC_AGENT, czyli najniżej pod względem hierarchii położonego agenta, działającego w autobusie.
 Agenci rozszerzają bazową klasę `OrganizedAgent` o klasy `LineDelegateAgent` i `BusDelegateAgent`, odpowiednio dla ADMINISTRATOR_AGENT i BASIC_AGENT. Agent główny wykorzystuje podstawową funkcjonalność klasy `OrganizedAgent`.
@@ -92,7 +92,7 @@ public class HierarchicalOrganization extends Organization {
 }
 ```
 
-2. Definicja problemu
+* Definicja problemu
 
 Problem zdefiniowany jest w postaci kroków, które należy wykonać, aby uzyskać końcowy rezultat. Oczywiście, biorąc pod uwagę organizację agentów, każdy agent wykonuje inny krok. Poniżej kod klasy `PublicTransport` odpowiedzialnej za realizację naszego zagadnienia:
 
