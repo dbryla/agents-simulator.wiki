@@ -4,6 +4,8 @@ Poniżej znajdują się realizowane przez nas problemy w środowisku agentowym p
 ## Pomiar zatłoczenia w komunikacji miejskiej
 Problem wiąże się z pomiarem zatłoczenia w poszczególnych autobusach na różnych liniach. Efektem końcowym jest wygenerowanie przykładowego raportu o zatłoczeniu w danej chwili.
 
+1. Organizacja agentów
+
 W tym przypadku wykorzystano hierarchiczną organizację agentów. W naszym przypadku mamy głównego agenta MAIN_AGENT, który odpowiedzialny jest za generowanie raportu, ADMINISTRATOR_AGENT, odpowiedzialnego za oczekiwanie na informacje o zatłoczeniu na konkretnej linii oraz BASIC_AGENT, czyli najniżej pod względem hierarchii położonego agenta, działającego w autobusie.
 Agenci rozszerzają bazową klasę `OrganizedAgent` o klasy `LineDelegateAgent` i `BusDelegateAgent`, odpowiednio dla ADMINISTRATOR_AGENT i BASIC_AGENT. Agent główny wykorzystuje podstawową funkcjonalność klasy `OrganizedAgent`.
 
@@ -87,5 +89,79 @@ public class HierarchicalOrganization extends Organization {
             }
         }
     }
+}
+```
+
+2. Definicja problemu
+
+Problem zdefiniowany jest w postaci kroków, które należy wykonać, aby uzyskać końcowy rezultat. Oczywiście, biorąc pod uwagę organizację agentów, każdy agent wykonuje inny krok. Poniżej kod klasy `PublicTransport` odpowiedzialnej za realizację naszego zagadnienia:
+
+```java
+public class PublicTransport implements Problem {
+    //...
+
+    public PublicTransport() {
+        STEPS.add(data -> {
+            //count number of passengers in a bus and return it
+            Bus bus = BusManager.getBusById(Integer.valueOf(data));
+            return "{ \"numOfPassengers\": " + bus.getNumOfPassengers() + ", \"capacity\": " + bus.getCapacity() + "}";
+        });
+        STEPS.add(data -> {
+            //gather info about buses on line and return it
+            double sumOfOvercrowdingOnLine = 0;
+            try {
+                JsonNode tree = OBJECT_MAPPER.readTree(data).get("data");
+                Iterator<JsonNode> treeElements = tree.getElements();
+                JsonNode node = treeElements.next();
+                int lineNum = node.get("lineNum").getIntValue();
+                int numOfBuses = node.get("numOfBuses").getIntValue();
+                while (treeElements.hasNext()) {
+                    node = treeElements.next();
+                    sumOfOvercrowdingOnLine += new Double(node.get("numOfPassengers").getIntValue())
+                                                        / node.get("capacity").getIntValue();
+                }
+                return "{ \"lineNum\": " + lineNum + ", \"overcrowding\": " + sumOfOvercrowdingOnLine / numOfBuses  + "}";
+            } catch (IOException e) {
+                e.printStackTrace();
+                return null;
+            }
+        });
+        STEPS.add(data -> {
+            //gather all info from bus lines and prepare overall report
+            double totalOvercrowding = 0.0;
+            double highestOvercrowding = 0.0;
+            int lineWithHighestOvercrowding = 0;
+            int linesNum = 0;
+            try {
+                JsonNode tree = OBJECT_MAPPER.readTree(data).get("data");
+                Iterator<JsonNode> treeElements = tree.getElements();
+                while (treeElements.hasNext()) {
+                    JsonNode node = treeElements.next();
+                    double overcrowding = node.get("overcrowding").getDoubleValue();
+                    if (overcrowding > highestOvercrowding) {
+                        lineWithHighestOvercrowding = node.get("lineNum").getIntValue();
+                        highestOvercrowding = overcrowding;
+                    }
+                    totalOvercrowding += overcrowding;
+                    linesNum++;
+                }
+                StringBuilder result = new StringBuilder("\n\n----- REPORT OF SCAN -----\n");
+                result.append("Average overcrowding: ");
+                result.append(totalOvercrowding / linesNum);
+                result.append("\n");
+                result.append("Highest overcrowding: ");
+                result.append(highestOvercrowding);
+                result.append(" on line number: ");
+                result.append(lineWithHighestOvercrowding);
+                result.append("\n\n");
+                return OBJECT_MAPPER.writeValueAsString(result);
+            } catch (IOException e) {
+                e.printStackTrace();
+                return null;
+            }
+        });
+    }
+
+    //...
 }
 ```
