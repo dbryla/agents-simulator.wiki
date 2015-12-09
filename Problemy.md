@@ -8,24 +8,6 @@ W tym przypadku wykorzystano hierarchiczną organizację agentów. W naszym przy
 Agenci rozszerzają bazową klasę `OrganizedAgent` o klasy `LineDelegateAgent` i `BusDelegateAgent`, odpowiednio dla ADMINISTRATOR_AGENT i BASIC_AGENT. Agent główny wykorzystuje podstawową funkcjonalność klasy `OrganizedAgent`.
 
 ```java
-public class BusDelegateAgent extends OrganizedAgent {
-    private final int myBusId;
-    private final String group;
-    private final String role;
-
-    public BusDelegateAgent(OrganizationType organization, String group, String role, int myBusId);
-    public int getMyBusId();
-    @Override
-    public void activate() {
-        super.activate();
-        if (!createGroupIfAbsent(organization.toString(), group)) {
-            requestRole(organization.toString(), group, role);
-        }
-    }
-
-    
-}
-
 public class LineDelegateAgent extends OrganizedAgent {
     private final int lineNum;
     private final String workersGroup;
@@ -39,6 +21,22 @@ public class LineDelegateAgent extends OrganizedAgent {
         super.activate();
         if (!createGroupIfAbsent(organization.toString(), workersGroup)) {
             requestRole(organization.toString(), workersGroup, role);
+        }
+    }
+}
+
+public class BusDelegateAgent extends OrganizedAgent {
+    private final int myBusId;
+    private final String group;
+    private final String role;
+
+    public BusDelegateAgent(OrganizationType organization, String group, String role, int myBusId);
+    public int getMyBusId();
+    @Override
+    public void activate() {
+        super.activate();
+        if (!createGroupIfAbsent(organization.toString(), group)) {
+            requestRole(organization.toString(), group, role);
         }
     }
 }
@@ -72,7 +70,6 @@ public class HierarchicalOrganization extends Organization {
                     case WORK:
                         // send request to BASIC_AGENT's and gather result
                         // perform step and send result
-                        break;
                     case DIE:
                         // finish working
                 }
