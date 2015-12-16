@@ -167,12 +167,12 @@ public class PublicTransport implements Problem {
 ```
 
 
-## Monitorowanie aktywności radiowozów policji w danej dzielnicy Krakowa
+## Monitorowanie aktywności radiowozów policji
 Problem wiąże się z pomiarem aktywności radiowozów policji w danej dzielnicy Krakowa. Efektem końcowym jest możliwość odpytania agenta o fakt, czy na jego ulicy znajduje się radiowóz.
 
 ### Organizacja agentów
 
-W tym przypadku wykorzystano organizację agentów - koalicję. Wedle definicji, każdy agent w koalicji wykonuje tę samą czynność. Nie ma tu żadnej struktury, każdy agent jest równy innemu i każdy generuje końcową odpowiedź w ramach swojej pracy.
+W tym przypadku wykorzystano organizację agentów - koalicję. Wedle definicji, każdy agent w koalicji wykonuje tę samą czynność. Agenci zrzeszeni są w grupy (koalicje). Nie ma tu żadnej struktury, każdy agent jest równy innemu i każdy generuje końcową odpowiedź w ramach swojej pracy.
 Agenci wykorzystują jedynie podstawową funkcjonalność klasy `OrganizedAgent`.
 
 Kontrola życia agentów oraz wykonywane przez nich krok znajdują się w klasie `CoalitionOrganization`. Działa ona w następujący sposób:
