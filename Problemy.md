@@ -205,8 +205,11 @@ public class PatrolledArea implements Problem {
 
     public PatrolledArea() {
         STEPS.add(data -> {
-            //get unhandled street and check for patrol
+            //get unhandled street...
             city.getArea(data).getRemainingStreet()
+        });
+        STEPS.add(data -> {
+            //... and check for patrol
         });
         //...     
     }
