@@ -44,7 +44,7 @@ public class BusDelegateAgent extends OrganizedAgent {
 }
 ```
 
-Kontrola życia agentów oraz wykonywane przez nich kroki (operacje) znajdują się w klasie ``. Działa ona w następujący sposób:
+Kontrola życia agentów oraz wykonywane przez nich kroki (operacje) znajdują się w klasie `HierarchicalOrganization`. Działa ona w następujący sposób:
 ```java
 public class HierarchicalOrganization extends Organization {
 
@@ -160,6 +160,55 @@ public class PublicTransport implements Problem {
                 return null;
             }
         });
+    }
+
+    //...
+}
+```
+
+
+## Monitorowanie aktywności radiowozów policji w danej dzielnicy Krakowa
+Problem wiąże się z pomiarem aktywności radiowozów policji w danej dzielnicy Krakowa. Efektem końcowym jest możliwość odpytania agenta o fakt, czy na jego ulicy znajduje się radiowóz.
+
+### Organizacja agentów
+
+W tym przypadku wykorzystano organizację agentów - koalicję. Wedle definicji, każdy agent w koalicji wykonuje tę samą czynność. Nie ma tu żadnej struktury, każdy agent jest równy innemu i każdy generuje końcową odpowiedź w ramach swojej pracy.
+Agenci wykorzystują jedynie podstawową funkcjonalność klasy `OrganizedAgent`.
+
+Kontrola życia agentów oraz wykonywane przez nich krok znajdują się w klasie `CoalitionOrganization`. Działa ona w następujący sposób:
+```java
+public class CoalitionOrganization extends Organization {
+
+    @Override
+    public void communicate(OrganizedAgent agent) {
+        Iterator<Step> stepIterator = problem.getListOfSteps().iterator();
+        String result = stepIterator.next().doIt(agent.getGroup());
+        if (result != null) {
+            String finalResult = stepIterator.next().doIt(result);
+            problem.announceResult(
+                    String.format("Report for district %s: Street %s is %spatrolled.",
+                            agent.getGroup(),
+                            result,
+                            finalResult.equals("true") ? "" : "not "));
+        }
+    }
+}
+```
+
+### Definicja problemu
+
+Problem zdefiniowany jest w postaci jednego kroku, który wykonuje każdy agent, aby uzyskać końcowy rezultat. Poniżej kod klasy `PatrolledArea` odpowiedzialnej za realizację naszego zagadnienia:
+
+```java
+public class PatrolledArea implements Problem {
+    //...
+
+    public PatrolledArea() {
+        STEPS.add(data -> {
+            //get unhandled street and check for patrol
+            city.getArea(data).getRemainingStreet()
+        });
+        //...     
     }
 
     //...
