@@ -4,12 +4,15 @@ Niniejsze wiki zostało stworzone w celach dokumentacyjnych dla projektu pt. "Sy
 
 ## Organizacja projektu
 Z punktu widzenia całości projektu istotne są parametry naszego symulatora. Są nimi organizacje agentowe oraz problemy, które będziemy realizować. Zdecydowaliśmy się na następujące:
-1. Hierarchia - pomiar zatłoczenia
-2. Koalicja - patrol policji
-3. Federacja - ...
+
+| Organizacja agentowa | Problem |
+| :---: | :---: |
+| hierarchia | pomiar zatłoczenia |
+| koalicja | patrol policji |
+| federacja | ... |
+
 Problemy te oraz przyporządkowanie im organizacji agentowych (w jaki sposób, co nowego wnoszą, jaki interfejs realizują agenci) opisano szerzej w sekcji "Problemy".
 
 W projekcie wykorzystujemy bibliotekę MadKit dostarczającą sensownych funkcjonalności bazowych dla naszych agentów. 
 
 Całość implementacji tworzona jest w Javie.
-
