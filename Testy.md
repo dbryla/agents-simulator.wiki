@@ -1,2 +1,5 @@
 Dla każdego ze zrealizowanych przez nas problemów i organizacji przeprowadziliśmy testy czasów wykonania w zależności od różnych składowych naszego problemu.
-![](https://gm1.ggpht.com/QFvost3ppK5K-y7QGlq3cJ5b-pufIoK1hw9zfIOK_KoCVysIqruS3rCqA16vuq2KAJlzseM3Ay-vvyDJND_CndA_zneVrEn9g5xDtBCDPrnW71Z-K64-2fm4pv4P7h_xRhhyUdSL487KRAGFU8IFT4n2RbQEJUwTv4A3lCuzEieyp1w8_Xk3aSgqP8BUHs9miTmyFXEjLq4LsnqGLghOyM2a5iKKw7esCC5LMr8280ElpZRr3HUvLK-3nPtmpz51aCa_cl3jgvfhoSE76-N3yiywc5xsxAG5RZUn3ZHVRnEsjBTVPpglRHWvr-unYkMPdBdHzALmM2JxDqq96JfUh-6LBpsUNCev8IlcKL5iJdVtgYoNNcRBsEyo47boIPWc4NG4zlqnwlqLtnPjVx_TSVjHs411yayxnnrg8EqCtPYHCBq8grPVM6Xpb_72Y7nIRXKbdwMWdAJYG5jQt5encSKrYGTewNKoYP6Dhu0GkoFepgLbqDSGVZJPatac3qMTH_Zqodq3qnAq0tPs6lX_gH-dNkLZMlAJc9eRPG8nD4e5MmtHjBXUKkWXxmqgjG_dWlvh3w3Mw_4lLW9G9y1xR4VK8ATTLHm2L2T_gdpmAOgEExCY4LcCdd71tVkXyjYMCSd-zvWWmVN78rY0Yi3ng2sKBL6Hv_1Aty6AAmr8m7ZO=w1000-h1000-l75-ft)
++ [Problem zatłoczenia komunikacji miejskiej](https://drive.google.com/open?id=0B39XJsM8m6wWczN1Zm5iM2lZVzg)
++ [Problem poszukiwania zagubionych](https://drive.google.com/open?id=0B39XJsM8m6wWNWQ4d2VxbUhjQUk)
++ [Problem patrolów polcji](https://drive.google.com/open?id=0B39XJsM8m6wWeTh0WjZ0STVXQXc)
++ [Problem liczenia liczby PI](https://drive.google.com/open?id=0B39XJsM8m6wWaHlWRGtGd3YyWGs)
