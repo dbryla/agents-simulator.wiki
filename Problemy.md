@@ -217,3 +217,6 @@ public class PatrolledArea implements Problem {
     //...
 }
 ```
+
+##Poszukiwanie zaginionych
+Problem związany jest z poszukiwaniem zaginionych (w górach/mieście/po katastrofie). Poszukiwanie odbywa się w 3 drużynach poszukiwawczych o określonych rozmiarach. Drużyny komunikują się ze sobą, jeśli którejś udało się znaleźć jakiegoś zaginionego.
